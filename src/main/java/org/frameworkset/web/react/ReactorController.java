@@ -24,7 +24,6 @@ import org.frameworkset.spi.ai.material.StoreFilePathFunction;
 import org.frameworkset.spi.ai.mcp.feishu.FeishuMcpRegist;
 import org.frameworkset.spi.ai.mcp.tools.MCPToolsRegist;
 import org.frameworkset.spi.ai.model.*;
-import org.frameworkset.spi.ai.store.AgentSessionStoreMemory;
 import org.frameworkset.spi.ai.store.StoreContext;
 import org.frameworkset.spi.remote.http.HttpRequestProxy;
 import org.frameworkset.util.annotations.RequestBody;
@@ -481,12 +480,7 @@ public class ReactorController implements InitializingBean {
             
         }
 
-        if(enableStream) {
-            imageVLAgentMessage.setStream( enableStream);
-            if(selectedModel.equals("qwenvlplus")) {
-                imageVLAgentMessage.addMapParameter("stream_options", "include_usage", true);
-            }
-        }
+
         imageVLAgentMessage.setModel( model);
         
 
