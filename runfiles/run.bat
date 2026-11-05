@@ -31,13 +31,13 @@ goto end
 
 
 :start
-    java %RT_JAVA_OPTS% -jar ${project}-${bboss_version}.jar --conf=resources/application.properties
+    java %RT_JAVA_OPTS% -jar ${project}-${bboss_version}.jar --conf=resources/application.yml
 goto end
 :stop
-    java -jar ${project}-${bboss_version}.jar stop --conf=resources/application.properties
+    java -jar ${project}-${bboss_version}.jar stop --conf=resources/application.yml
 goto end
 :restart
-    java %RT_JAVA_OPTS% -jar ${project}-${bboss_version}.jar restart --conf=resources/application.properties
+    java %RT_JAVA_OPTS% -jar ${project}-${bboss_version}.jar restart --conf=resources/application.yml
 goto end
 
 :end

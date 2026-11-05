@@ -1,0 +1,129 @@
+http:
+  poolNames: aliyun,gaotie,amap,WebParser,visualops,12306,shuqi,feishumcp,beanmcp
+
+# aliyun mcp模型服务配置：在代码中引用服务的名称为aliyun
+aliyun:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # aliyun模型服务地址
+    hosts: https://dashscope.aliyuncs.com
+    # 基于apiKeyId认证配置（主要用于各种大模型服务对接认证）
+    apiKeyId: sk-469f01dbb5724e6d6db4fb2f4
+    extendConfigs:
+      # sse端点：高德地图用户key申请地址，https://console.amap.com/dev/key/app
+      sseendpoint: /api/v1/mcps/amap-maps/sse?key=793b8ba3f459bab15a22fa74cba764a8
+
+# WebParser mcp模型服务配置：在代码中引用服务的名称为WebParser
+WebParser:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # WebParser模型服务地址
+    hosts: https://dashscope.aliyuncs.com
+    # 基于apiKeyId认证配置（主要用于各种大模型服务对接认证）
+    apiKeyId: sk-469f01dbb5724e4fb2f4
+    extendConfigs:
+      # sse端点：高德地图用户key申请地址，https://console.amap.com/dev/key/app
+      sseendpoint: /api/v1/mcps/WebParser/sse
+
+# gaode mcp模型服务配置：在代码中引用服务的名称为amap
+amap:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # amap模型服务地址
+    hosts: https://mcp.amap.com
+    # 基于apiKeyId认证配置（主要用于各种大模型服务对接认证）
+    # apiKeyId: sk-469f01dbb5724e6db310d6d6db4fb2f4
+    extendConfigs:
+      # sse端点：高德地图用户key申请地址，https://console.amap.com/dev/key/app
+      sseendpoint: /sse?key=793b8ba3a22fa74cba764a8
+
+# gaotie mcp模型服务配置：在代码中引用服务的名称为gaotie
+gaotie:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # gaotie模型服务地址
+    hosts: 127.0.0.1:8000
+    extendConfigs:
+      sseendpoint: /sse
+
+# 12306 mcp模型服务配置：在代码中引用服务的名称为12306
+"12306":
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # 12306服务地址
+    hosts: https://dashscope.aliyuncs.com
+    apiKeyId: sk-469f01dbb5724e6dfb2f4
+    extendConfigs:
+      sseendpoint: /api/v1/mcps/china-railway/sse
+
+# shuqi mcp模型服务配置：在代码中引用服务的名称为shuqi
+shuqi:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # shuqi服务地址
+    hosts: https://dashscope.aliyuncs.com
+    apiKeyId: sk-469f01dbb5724e6db4fb2f4
+    extendConfigs:
+      streamableendpoint: /api/v1/mcps/market-cmapi00072981/mcp
+    # httpResponseInterceptors: org.frameworkset.spi.ai.HttpResponseInterceptorDemo
+
+# visualops mcp模型服务配置：在代码中引用服务的名称为visualops
+visualops:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # visualops服务地址
+    # hosts: 127.0.0.1:8080
+    hosts: 127.0.0.1:8080
+    apiKeyId: 17689048891086XsDsdh23DX4NT
+    extendConfigs:
+      # sseendpoint: /mcp/sse.api
+      streamableendpoint: /mcp/streamable.api
+    # httpResponseInterceptors: org.frameworkset.spi.ai.HttpResponseInterceptorDemo
+
+# feishumcp mcp模型服务配置：在代码中引用服务的名称为feishumcp
+feishumcp:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # feishumcp服务地址
+    hosts: https://mcp.feishu.cn
+    authorTokenFunction: org.frameworkset.spi.ai.mcp.feishu.FeishuMCPAuthorTokenFunction
+    # 25分钟自动刷新token
+    # tenant_access_token 的最大有效期是 2 小时。
+    # 剩余有效期小于 30 分钟时，调用本接口会返回一个新的 tenant_access_token，这会同时存在两个有效的 tenant_access_token。
+    # 剩余有效期大于等于 30 分钟时，调用本接口会返回原有的 tenant_access_token
+    authorTokenExpiredTime: 1500000
+    extendConfigs:
+      tools: search-user,get-user,fetch-file,search-doc,create-doc,fetch-doc,update-doc,list-docs,get-comments,add-comments
+      appId: cli_a9d43b87a0
+      appSecret: gIhy0EbVfgQGlpNBN8r10YCJs
+      streamableendpoint: /mcp
+
+# beanmcp mcp模型服务配置：在代码中引用服务的名称为beanmcp
+beanmcp:
+  http:
+    # 服务连接池参数
+    maxTotal: 200
+    defaultMaxPerRoute: 200
+    # beanmcp服务地址
+    # hosts: 127.0.0.1:8080
+    hosts: 127.0.0.1:808
+    apiKeyId: "123456"
+    extendConfigs:
+      # sseendpoint: /demoproject/mcp/sse.api
+      streamableendpoint: /demoproject/mcp/streamable.api

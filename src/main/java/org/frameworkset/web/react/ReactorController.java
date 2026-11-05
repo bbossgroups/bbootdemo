@@ -153,7 +153,9 @@ public class ReactorController implements InitializingBean {
         }
 
         else if(selectedModel.equals("hunyuan")){
-            model = "hunyuan-2.0-thinking-20251109";
+//            model = "hunyuan-2.0-thinking-20251109";
+			model = "hy4";
+			
         }
         else if(selectedModel.equals("jiutian")){
 //            completionsUrl =  "/largemodel/moma/api/v3/chat/completions";
@@ -298,7 +300,8 @@ public class ReactorController implements InitializingBean {
         }
 
         else if(selectedModel.equals("hunyuan")){
-            model = "hunyuan-2.0-thinking-20251109";
+//            model = "hunyuan-2.0-thinking-20251109";
+			model = "hy4";
         }
         else if(selectedModel.equals("jiutian")){
 //            completionsUrl =  "/largemodel/moma/api/v3/chat/completions";
@@ -451,7 +454,7 @@ public class ReactorController implements InitializingBean {
         }else if(selectedModel.equals("hunyuan")){//kimi
 //            completionsUrl =  "/v1/chat/completions";
 //            model = "moonshot-v1-8k-vision-preview";
-            model = "hunyuan-vision";
+            model = "hy4";
 
             imageVLAgentMessage.setSystemPrompt("你是图片识别专家。");
             if(deepThink != null && deepThink) {
@@ -1162,9 +1165,9 @@ public class ReactorController implements InitializingBean {
     @Override
     public void afterPropertiesSet() throws Exception {
         //加载模型服务配置文件，启动模型服务智能体工具
-        HttpRequestProxy.startHttpPools("application.properties");
+        HttpRequestProxy.startHttpPools("application.yml");
         //加载mcp server配置文件，启动mcp server服务
-        HttpRequestProxy.startHttpPools("mcpserver.properties");
+        HttpRequestProxy.startHttpPools("mcpserver.yml");
         initDB();
     }
 

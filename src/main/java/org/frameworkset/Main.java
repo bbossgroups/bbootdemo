@@ -1,4 +1,4 @@
-package org.frameworkset.test;/*
+package org.frameworkset;/*
  *  Copyright 2008 biaoping.yin
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,6 +22,6 @@ public class Main
 {
     private static Logger logger = LoggerFactory.getLogger(Main.class);
 	public static void main(String[] args){
-		ApplicationStart.main(args);
+		ApplicationStart.boot("application.yml");
 	}
 }
